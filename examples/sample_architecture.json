@@ -1,0 +1,64 @@
+{
+  "name": "Cloud Banking Platform",
+  "version": "2.0",
+  "cloud_provider": "AWS",
+  "regions": ["eu-west-1", "eu-central-1"],
+  "components": [
+    {
+      "name": "API Gateway",
+      "type": "managed_service",
+      "service": "AWS API Gateway",
+      "security": {
+        "authentication": "IAM + OAuth2",
+        "encryption": "TLS 1.3"
+      }
+    },
+    {
+      "name": "Core Banking Services",
+      "type": "containerized",
+      "platform": "EKS",
+      "replicas": 3,
+      "security": {
+        "network_policies": true,
+        "pod_security_standards": "restricted"
+      }
+    },
+    {
+      "name": "Database",
+      "type": "managed_database",
+      "service": "RDS PostgreSQL",
+      "security": {
+        "encryption_at_rest": true,
+        "encryption_in_transit": true,
+        "automated_backups": true,
+        "backup_retention_days": 30
+      }
+    }
+  ],
+  "monitoring": {
+    "logging": "CloudWatch Logs",
+    "metrics": "CloudWatch Metrics",
+    "alerting": "SNS + PagerDuty",
+    "incident_response_time_sla": "15 minutes"
+  },
+  "disaster_recovery": {
+    "rto": "4 hours",
+    "rpo": "1 hour",
+    "multi_region": true,
+    "automated_failover": true
+  },
+  "third_party_dependencies": [
+    {
+      "vendor": "AWS",
+      "services": ["EC2", "RDS", "S3", "CloudWatch"],
+      "contract_review_date": "2024-12-01",
+      "dora_compliance_verified": false
+    },
+    {
+      "vendor": "Payment Processor XYZ",
+      "purpose": "Card payment processing",
+      "contract_review_date": "2024-06-15",
+      "dora_compliance_verified": true
+    }
+  ]
+}
